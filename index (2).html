@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yovarasan S | Embedded Systems &amp; IoT Engineer</title>
+<meta name="description" content="Portfolio of Yovarasan S, final-year ECE student at BIT Campus, Trichy, focused on Embedded Systems and IoT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #001428;
+    --bg-alt: #071c33;
+    --card: #0b223c;
+    --card-2: #0f2942;
+    --footer: #000f21;
+    --border: #264366;
+    --border-soft: rgba(38, 67, 102, 0.19);
+    --text: #f9f1f1;
+    --text-head: #f1f5f9;
+    --muted: #cbd5e1;
+    --accent: #b0c9e8;
+    --teal: #81d4d8;
+    --teal-bg: #004f52;
+    --teal-text: #9df0f4;
+    --font-display: 'Alata', sans-serif;
+    --font-body: 'Instrument Sans', system-ui, sans-serif;
+    --font-mono: 'Red Hat Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 26px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 64px 81px; border-bottom: 1px solid var(--border-soft); }
+  section.alt { background: var(--bg-alt); }
+  section.dark { background: var(--bg); }
+  .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+
+  h1, h2 { font-family: var(--font-display); font-weight: 400; color: var(--text); }
+  h1 { font-size: 48px; line-height: 56px; letter-spacing: -0.5px; }
+  h2 { font-size: 32px; line-height: 40px; letter-spacing: -0.25px; }
+  h3 { font-family: var(--font-body); font-weight: 600; color: var(--text); }
+  .sub { color: var(--muted); font-size: 14px; line-height: 22px; }
+  .mono { font-family: var(--font-mono); font-weight: 500; font-size: 13px; line-height: 18px; }
+  .label { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.25px; }
+  .section-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 24px; border-radius: 8px; font-size: 14px; line-height: 20px;
+    font-weight: 600; letter-spacing: 0.1px; cursor: pointer;
+    border: 1px solid transparent; transition: filter .15s, background .15s;
+  }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-outline { background: var(--bg-alt); color: var(--accent); border-color: var(--border-soft); }
+  .btn-outline:hover { background: var(--card); }
+  .btn svg.i { font-size: 18px; }
+
+  /* Header */
+  header { background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 0 64px; position: sticky; top: 0; z-index: 50; }
+  .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-mark {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--accent); color: var(--bg);
+    display: grid; place-items: center;
+  }
+  .brand-name { font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-head); }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; transition: color .15s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .nav-cta { padding: 8px 16px; }
+  .menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; width: 40px; height: 40px; cursor: pointer; place-items: center; font-size: 20px; }
+
+  /* Hero */
+  #home { background: var(--bg-alt); overflow: hidden; }
+  .hero-grid { align-items: center; }
+  .hero-text { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .chip-teal { background: var(--teal-bg); color: var(--teal-text); border-radius: 4px; padding: 4px 12px; display: inline-flex; align-items: center; gap: 4px; }
+  .chip-teal svg.i { font-size: 16px; }
+  .chip-plain { background: var(--card); border: 1px solid var(--border-soft); color: var(--muted); border-radius: 4px; padding: 4px 12px; }
+  .hero-copy { display: flex; flex-direction: column; gap: 16px; }
+  .hero-copy p { max-width: 692px; color: var(--muted); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+  .profile-wrap { grid-column: 8 / span 5; display: flex; justify-content: flex-end; }
+  .profile-card {
+    width: 100%; max-width: 384px; background: var(--card); border: 1px solid var(--border-soft);
+    border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .profile-photo { aspect-ratio: 4 / 5; background: var(--card-2); border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; }
+  .profile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .profile-meta { border-top: 1px solid var(--border-soft); padding-top: 5px; display: flex; gap: 16px; }
+  .profile-meta > div { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .profile-meta .val { font-size: 14px; line-height: 22px; color: var(--text); }
+  .profile-meta .mono { color: var(--teal); }
+
+  /* About */
+  .about-head { grid-column: 1 / span 4; }
+  .about-body { grid-column: 5 / span 8; display: flex; flex-direction: column; gap: 24px; }
+  .about-body > p { max-width: 692px; }
+  .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .info-card { background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 12px; padding: 17px; display: flex; gap: 16px; align-items: flex-start; }
+  .info-card > svg.i { font-size: 20px; color: var(--accent); margin-top: 2px; }
+  .info-card .v { font-size: 14px; line-height: 22px; }
+
+  /* Education */
+  .cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .edu-card { background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .edu-card .year { color: var(--teal); }
+  .edu-card h3 { font-size: 20px; line-height: 28px; margin: 4px 0; }
+  .edu-foot { border-top: 1px solid var(--border-soft); padding-top: 17px; margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+  .edu-foot .mono { color: var(--text); }
+
+  /* Skills */
+  .skill-card { background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; }
+  .skill-card header-row, .skill-title { display: flex; align-items: center; gap: 8px; }
+  .skill-title svg.i { font-size: 20px; color: var(--accent); }
+  .skill-title h3 { font-size: 16px; line-height: 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: var(--card); border: 1px solid var(--border-soft); border-radius: 4px; padding: 7px 13px; color: var(--text); }
+
+  /* Projects */
+  .project { background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .project-img { aspect-ratio: 16 / 9; background: var(--card); border-bottom: 1px solid var(--border-soft); overflow: hidden; }
+  .project-img img { width: 100%; height: 100%; object-fit: cover; }
+  .project-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .project-body h3 { font-size: 20px; line-height: 28px; margin-bottom: 4px; }
+  .tag-teal { background: var(--teal-bg); color: var(--teal-text); border-radius: 4px; padding: 4px 10px; }
+  .project-foot { background: var(--card); border-top: 1px solid var(--border-soft); padding: 17px 24px 16px; }
+  .link-view { display: inline-flex; align-items: center; gap: 4px; color: var(--teal); font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
+  .link-view svg.i { font-size: 18px; transition: transform .15s; }
+  .link-view:hover svg.i { transform: translateX(3px); }
+
+  /* Internship */
+  .intern-head { grid-column: 1 / span 4; }
+  .intern-card { grid-column: 5 / span 8; background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; gap: 16px; align-self: start; }
+  .intern-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .intern-top h3 { font-size: 20px; line-height: 28px; }
+  .intern-top .org { color: var(--teal); font-size: 14px; line-height: 22px; }
+  .intern-top .dur { background: var(--teal-bg); color: var(--teal-text); border-radius: 4px; padding: 6px 12px; }
+
+  /* Objective */
+  .objective { display: flex; flex-direction: column; gap: 24px; }
+  .objective .text { max-width: 768px; display: flex; flex-direction: column; gap: 8px; }
+  .objective .eyebrow { color: var(--teal); letter-spacing: 0.65px; text-transform: uppercase; }
+  .objective .text p { color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+  .pill { background: var(--card); border: 1px solid var(--border-soft); border-radius: 8px; padding: 11px 17px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.1px; }
+  .pill svg.i { font-size: 18px; color: var(--teal); }
+
+  /* Contact */
+  #contact { border-bottom: none; }
+  .contact-head { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 24px; align-self: start; }
+  .contact-head .txt { display: flex; flex-direction: column; gap: 8px; }
+  .contact-head .btns { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .contact-grid { grid-column: 5 / span 8; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-self: start; }
+  .contact-card { background: var(--bg-alt); border: 1px solid var(--border-soft); border-radius: 12px; padding: 17px; min-height: 72px; display: flex; align-items: center; gap: 16px; min-width: 0; transition: border-color .15s; }
+  a.contact-card:hover { border-color: var(--border); }
+  .contact-card > svg.i { font-size: 20px; color: var(--accent); }
+  .contact-card .v { font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+  .contact-card .v.mono { font-size: 13px; line-height: 18px; }
+  .contact-card .v.dim { color: var(--muted); }
+
+  /* Footer */
+  footer { background: var(--footer); border-top: 1px solid var(--border); padding: 33px 64px 32px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .foot-id { display: flex; flex-direction: column; gap: 4px; }
+  .foot-id .name { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--text-head); }
+  .foot-id .mono { color: var(--muted); }
+  .foot-nav { display: flex; flex-wrap: wrap; gap: 16px; }
+  .foot-nav a, .copy { color: var(--muted); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.25px; }
+  .foot-nav a:hover { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    header, section, footer { padding-left: 32px; padding-right: 32px; }
+    .nav-links { gap: 16px; }
+    h1 { font-size: 40px; line-height: 48px; }
+  }
+  @media (max-width: 860px) {
+    .menu-btn { display: grid; }
+    .nav-cta { display: none; }
+    .nav-links {
+      display: none; position: absolute; left: 0; right: 0; top: 64px;
+      flex-direction: column; align-items: flex-start; gap: 0;
+      background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 8px 32px 16px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 0; width: 100%; }
+    .grid-12 { display: flex; flex-direction: column; gap: 32px; }
+    .profile-wrap { justify-content: flex-start; }
+    .cards-2 { grid-template-columns: 1fr; }
+    .intern-card, .contact-grid { width: 100%; }
+  }
+  @media (max-width: 560px) {
+    header, section, footer { padding-left: 16px; padding-right: 16px; }
+    section { padding-top: 56px; padding-bottom: 56px; }
+    .container { padding: 0 8px; }
+    .nav-links { padding-left: 16px; padding-right: 16px; }
+    h1 { font-size: 32px; line-height: 40px; }
+    h2 { font-size: 26px; line-height: 34px; }
+    .info-grid, .contact-grid { grid-template-columns: 1fr; }
+    .foot { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.1-1.4-.4-2.7-1.3-3.7.4-1.200.4-2.500 0-3.800 0 0-1.200-.3-3.700 1.400a13.400 13.400 0 0 0-7 0C5.500 2.200 4.300 2.500 4.300 2.500c-.4 1.300-.4 2.600 0 3.800A5.400 5.400 0 0 0 3 10c0 3.500 3 5.500 6 5.500a4.800 4.800 0 0 0-1 3.500v4"/><path d="M9 18c-4.500 1.500-5-2.500-7-3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.500"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="brand" aria-label="Yovarasan S home">
+      <span class="brand-mark mono">YS</span>
+      <span class="brand-name">Yovarasan S</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#internship">Internship</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Get in Touch</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home">
+    <div class="container grid-12 hero-grid">
+      <div class="hero-text">
+        <div class="chips">
+          <span class="chip-teal mono"><svg class="i"><use href="#i-chip"/></svg>Yovarasan &middot; ECE Final-Year</span>
+          <span class="chip-plain mono">BIT Campus, Trichy</span>
+        </div>
+        <div class="hero-copy">
+          <h1>Aspiring Embedded Systems &amp; IoT Engineer</h1>
+          <p>Building practical hardware-software solutions through embedded systems, IoT, and innovative engineering.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore My Work <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="profile-photo">
+            <img src="images/profile.png" alt="Portrait of Yovarasan S">
+          </div>
+          <div class="profile-meta">
+            <div>
+              <span class="label">Location</span>
+              <span class="val">Trichy, India</span>
+            </div>
+            <div>
+              <span class="label">Specialization</span>
+              <span class="mono">Embedded &amp; IoT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="dark">
+    <div class="container grid-12">
+      <div class="about-head section-head" style="margin-bottom:0">
+        <h2>About Me</h2>
+        <p class="sub">Academic foundation, engineering focus, and hands-on growth.</p>
+      </div>
+      <div class="about-body">
+        <p>I'm Yovarasan, a final-year ECE student at BIT Campus, Trichy, passionate about Embedded Systems and IoT. I enjoy combining hardware and software to develop practical engineering solutions. Through my internship experience and hands-on projects, I've been developing my technical knowledge and problem-solving skills.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <svg class="i"><use href="#i-cap"/></svg>
+            <div><div class="label">Academic Focus</div><div class="v">B.E. ECE at BIT Campus, Trichy</div></div>
+          </div>
+          <div class="info-card">
+            <svg class="i"><use href="#i-cpu"/></svg>
+            <div><div class="label">Core Interests</div><div class="v">Embedded Systems &amp; IoT</div></div>
+          </div>
+          <div class="info-card">
+            <svg class="i"><use href="#i-wrench"/></svg>
+            <div><div class="label">Hands-On Practice</div><div class="v">Hardware-Software Prototyping</div></div>
+          </div>
+          <div class="info-card">
+            <svg class="i"><use href="#i-briefcase"/></svg>
+            <div><div class="label">Industry Exposure</div><div class="v">Internship at Galwin Technology</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Education</h2>
+        <p class="sub">Academic qualifications and institutional milestones.</p>
+      </div>
+      <div class="cards-2">
+        <article class="edu-card">
+          <div>
+            <div class="mono year">2023–2027</div>
+            <h3>B.E. – Electronics and Communication Engineering</h3>
+            <p class="sub">University College of Engineering, BIT Campus, Trichy</p>
+          </div>
+          <div class="edu-foot"><span class="label">Current CGPA</span><span class="mono">6.90</span></div>
+        </article>
+        <article class="edu-card">
+          <div>
+            <div class="mono year">2022–2023</div>
+            <h3>Higher Secondary Education</h3>
+            <p class="sub">Syed Ammal Hr Secondary School, Ramanathapuram</p>
+          </div>
+          <div class="edu-foot"><span class="label">Percentage</span><span class="mono">89%</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="dark">
+    <div class="container">
+      <div class="section-head">
+        <h2>Technical Skills</h2>
+        <p class="sub">Microcontrollers, embedded systems domains, prototyping experience, and project areas.</p>
+      </div>
+      <div class="cards-2">
+        <article class="skill-card">
+          <div class="skill-title"><svg class="i"><use href="#i-chip"/></svg><h3>Microcontrollers</h3></div>
+          <div class="tags"><span class="tag mono">Arduino</span><span class="tag mono">ESP32</span></div>
+        </article>
+        <article class="skill-card">
+          <div class="skill-title"><svg class="i"><use href="#i-cpu"/></svg><h3>Domains</h3></div>
+          <div class="tags"><span class="tag mono">Embedded Systems</span><span class="tag mono">Internet of Things (IoT)</span></div>
+        </article>
+        <article class="skill-card">
+          <div class="skill-title"><svg class="i"><use href="#i-briefcase"/></svg><h3>Experience</h3></div>
+          <div class="tags"><span class="tag mono">Hardware-Software Prototyping</span></div>
+        </article>
+        <article class="skill-card">
+          <div class="skill-title"><svg class="i"><use href="#i-layers"/></svg><h3>Project Areas</h3></div>
+          <div class="tags"><span class="tag mono">Sensor-Based Automation</span><span class="tag mono">Traffic Signal Automation</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Projects</h2>
+        <p class="sub">Hands-on embedded systems and sensor-based automation implementations.</p>
+      </div>
+      <div class="cards-2">
+        <article class="project">
+          <div>
+            <div class="project-img"><img src="images/street-lighting.png" alt="Sensor-based street lighting prototype on a breadboard" loading="lazy"></div>
+            <div class="project-body">
+              <div>
+                <h3>Sensor-Based Street Lighting</h3>
+                <p class="sub">A practical project involving sensors and automated street lighting concepts.</p>
+              </div>
+              <div class="tags"><span class="tag-teal mono">Arduino</span><span class="tag-teal mono">LDR Sensor</span><span class="tag-teal mono">Sensor-Based Automation</span></div>
+            </div>
+          </div>
+          <div class="project-foot"><a href="#" class="link-view">View Project <svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="project">
+          <div>
+            <div class="project-img"><img src="images/traffic-signal.png" alt="Traffic signal automation prototype with LEDs on a breadboard" loading="lazy"></div>
+            <div class="project-body">
+              <div>
+                <h3>Traffic Signal Automation</h3>
+                <p class="sub">An automation-based project focused on improving traffic signal control using embedded systems.</p>
+              </div>
+              <div class="tags"><span class="tag-teal mono">Arduino</span><span class="tag-teal mono">ESP32</span><span class="tag-teal mono">Embedded Systems</span><span class="tag-teal mono">Traffic Signal Automation</span></div>
+            </div>
+          </div>
+          <div class="project-foot"><a href="#" class="link-view">View Project <svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP -->
+  <section id="internship" class="dark">
+    <div class="container grid-12">
+      <div class="intern-head section-head" style="margin-bottom:0">
+        <h2>Internship Experience</h2>
+        <p class="sub">Practical exposure to technology and engineering workflows.</p>
+      </div>
+      <article class="intern-card">
+        <div class="intern-top">
+          <div>
+            <h3>IoT Intern</h3>
+            <div class="org">Galwin Technology</div>
+          </div>
+          <span class="dur mono">Duration: 4 Weeks</span>
+        </div>
+        <p class="sub">Gained hands-on internship experience and practical exposure to technology and engineering workflows.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CAREER OBJECTIVE -->
+  <section class="alt" aria-labelledby="objective-title">
+    <div class="container objective">
+      <div class="text">
+        <span class="eyebrow mono">Career Objective</span>
+        <h2 id="objective-title">Ready to Build. Eager to Learn. Excited to Innovate.</h2>
+        <p>I'm looking for entry-level opportunities where I can contribute to real engineering teams, apply my embedded systems knowledge, and continue growing as an engineer.</p>
+      </div>
+      <div class="pills">
+        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Embedded Systems</span>
+        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Internet of Things (IoT)</span>
+        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Hardware-Software Prototyping</span>
+        <span class="pill"><svg class="i"><use href="#i-bolt"/></svg>Electronics Engineering</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="dark">
+    <div class="container grid-12">
+      <div class="contact-head">
+        <div class="txt">
+          <h2>Let's Connect</h2>
+          <p class="sub">Recruiters and engineering teams are welcome to connect for entry-level opportunities in Embedded Systems, IoT, and Electronics Engineering.</p>
+        </div>
+        <div class="btns">
+          <a href="mailto:syovarasanjohn@gmail.com" class="btn btn-primary"><svg class="i"><use href="#i-mail"/></svg>Let's Connect</a>
+          <a href="#" class="btn btn-outline"><svg class="i"><use href="#i-file"/></svg>Resume Summary</a>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:syovarasanjohn@gmail.com">
+          <svg class="i"><use href="#i-mail"/></svg>
+          <div><div class="label">Email</div><div class="v">syovarasanjohn@gmail.com</div></div>
+        </a>
+        <a class="contact-card" href="tel:+919677485319">
+          <svg class="i"><use href="#i-phone"/></svg>
+          <div><div class="label">Phone</div><div class="v mono">+91 9677485319</div></div>
+        </a>
+        <a class="contact-card" href="#" id="linkedin-link">
+          <svg class="i"><use href="#i-briefcase"/></svg>
+          <div><div class="label">LinkedIn</div><div class="v dim">Profile Link Placeholder</div></div>
+        </a>
+        <a class="contact-card" href="#" id="github-link">
+          <svg class="i"><use href="#i-github"/></svg>
+          <div><div class="label">GitHub</div><div class="v dim">Repository Link Placeholder</div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <div class="foot-id">
+      <span class="name">Yovarasan S</span>
+      <span class="sub">Final-Year Electronics &amp; Communication Engineering Student</span>
+      <a class="mono" href="mailto:syovarasanjohn@gmail.com">syovarasanjohn@gmail.com</a>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#internship">Internship</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="copy">&copy; 2026 Yovarasan S. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  var menuBtn = document.getElementById('menu-btn');
+  var navLinks = document.getElementById('nav-links');
+  menuBtn.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Highlight the nav link for the section in view
+  var links = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function setActive() {
+    var y = window.scrollY + 120, current = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) current = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  // Add your real links here, then the placeholder cards become clickable
+  var PROFILE_LINKS = {
+    linkedin: '',   // e.g. 'https://www.linkedin.com/in/your-id'
+    github: ''      // e.g. 'https://github.com/your-username'
+  };
+  [['linkedin-link', PROFILE_LINKS.linkedin], ['github-link', PROFILE_LINKS.github]].forEach(function (p) {
+    var el = document.getElementById(p[0]);
+    if (p[1]) {
+      el.href = p[1];
+      el.target = '_blank';
+      el.rel = 'noopener';
+      el.querySelector('.v').textContent = p[1].replace(/^https?:\/\//, '');
+      el.querySelector('.v').classList.remove('dim');
+    } else {
+      el.addEventListener('click', function (e) { e.preventDefault(); });
+    }
+  });
+</script>
+</body>
+</html>
